@@ -1,0 +1,9 @@
+# fichiers compilés
+*.o
+*.out
+*.exe
+/build/
+/bin/
+
+# sorties du mode console
+*_out/
