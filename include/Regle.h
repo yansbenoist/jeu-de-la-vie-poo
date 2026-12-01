@@ -3,6 +3,6 @@
 
 class Regle{
 public:
-    virtual const Etat& prochainEtat(const Etat& etat, int voisines) const = 0;
+    virtual const Etat& prochainEtat(const Etat& etatActuel, int nbVoisinesVivantes) const = 0;
     virtual ~Regle() = default;
 };

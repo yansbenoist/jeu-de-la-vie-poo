@@ -5,9 +5,9 @@
 
 class RegleConway : public Regle {
 public:
-    const Etat& prochainEtat(const Etat& etat, int voisines) const override;
+    const Etat& prochainEtat(const Etat& etatActuel, int nbVoisinesVivantes) const override;
 private:
-    Vivante vivante;
-    Morte morte;
+    Vivante etatVivant;
+    Morte etatMort;
 
 };

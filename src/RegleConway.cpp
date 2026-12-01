@@ -1,21 +1,21 @@
 #include "RegleConway.h"
 
-const Etat& RegleConway::prochainEtat(const Etat& etat, int voisines) const {
-    if (etat.estVivante()){
-        if(voisines == 2 || voisines == 3){
-            return vivante;
+const Etat& RegleConway::prochainEtat(const Etat& etatActuel, int nbVoisinesVivantes) const {
+    if (etatActuel.estVivante()){
+        if(nbVoisinesVivantes == 2 || nbVoisinesVivantes == 3){
+            return etatVivant;
         }
         else {
-            return morte;
+            return etatMort;
         }
 
     }
     else{
-        if (voisines ==3){
-            return vivante;
+        if (nbVoisinesVivantes ==3){
+            return etatVivant;
         }
         else{
-            return morte;
+            return etatMort;
         }
     }
 }
