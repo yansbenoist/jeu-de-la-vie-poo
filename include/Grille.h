@@ -10,5 +10,8 @@ private:
 public:
     Grille(int lignesVoulues,int colonnesVoulues);
     Cellule& cellule(int ligne, int colonne);
+    const Cellule& cellule(int ligne, int colonne) const;
     int compterVoisinesVivantes(int ligne, int colonne);
+    int nombreLignes() const;
+    int nombreColonnes() const;
 };

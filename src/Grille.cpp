@@ -29,3 +29,12 @@ int Grille::compterVoisinesVivantes(int ligne, int colonne) {
 
     return compteur;
 }
+int Grille::nombreLignes() const {
+    return nbLignes;
+}
+int Grille::nombreColonnes() const {
+    return nbColonnes;
+}
+const Cellule& Grille::cellule(int ligne, int colonne) const { 
+    return cellules[ligne][colonne] ; 
+}
