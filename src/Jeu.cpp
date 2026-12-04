@@ -2,13 +2,13 @@
 
 #include <vector>
 
-#include "RegleConway.h"
+#include "Morte.h"
+#include "Vivante.h"
 
-Jeu::Jeu(const Grille& grilleInitiale)
-    : grille(grilleInitiale) {}
+Jeu::Jeu(const Grille& grilleInitiale, const Regle& regleChoisie)
+    : grille(grilleInitiale), regle(regleChoisie) {}
 
 bool Jeu::avancerTour() {
-    const RegleConway regle;
     const int lignes = grille.nombreLignes();
     const int colonnes = grille.nombreColonnes();
 

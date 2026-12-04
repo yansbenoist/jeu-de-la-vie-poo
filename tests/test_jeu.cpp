@@ -1,4 +1,5 @@
 #include "Jeu.h"
+#include "RegleConway.h"
 #include "Vivante.h"
 
 #include <iostream>
@@ -14,7 +15,8 @@ bool verifier(const char* const depart[], const char* const attendu[],
         }
     }
 
-    Jeu jeu(grille);
+    RegleConway regle;
+    Jeu jeu(grille, regle);
     bool changement = false;
     for (int tour = 0; tour < nombreTours; ++tour) {
         changement = jeu.avancerTour();
