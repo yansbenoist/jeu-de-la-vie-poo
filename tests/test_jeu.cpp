@@ -4,6 +4,12 @@
 
 #include <iostream>
 
+// Affichage qui ne fait rien : le test regarde seulement la grille.
+class AffichageVide : public Affichage {
+public:
+    void afficher(const Grille&) override {}
+};
+
 bool verifier(const char* const depart[], const char* const attendu[],
               int nombreTours, bool changementAttendu) {
     Grille grille(5, 5);
@@ -16,7 +22,8 @@ bool verifier(const char* const depart[], const char* const attendu[],
     }
 
     RegleConway regle;
-    Jeu jeu(grille, regle);
+    AffichageVide affichage;
+    Jeu jeu(grille, regle, affichage);
     bool changement = false;
     for (int tour = 0; tour < nombreTours; ++tour) {
         changement = jeu.avancerTour();

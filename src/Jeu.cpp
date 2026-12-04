@@ -5,8 +5,8 @@
 #include "Morte.h"
 #include "Vivante.h"
 
-Jeu::Jeu(const Grille& grilleInitiale, const Regle& regleChoisie)
-    : grille(grilleInitiale), regle(regleChoisie) {}
+Jeu::Jeu(const Grille& grilleInitiale, const Regle& regleChoisie, Affichage& affichageChoisi)
+    : grille(grilleInitiale), regle(regleChoisie), affichage(affichageChoisi) {}
 
 bool Jeu::avancerTour() {
     const int lignes = grille.nombreLignes();
@@ -45,6 +45,19 @@ bool Jeu::avancerTour() {
     }
 
     return changement;
+}
+
+int Jeu::lancerPartie(int nombreToursMax) {
+    int tour = 0;
+    bool changement = true;
+
+    while (tour < nombreToursMax && changement) {
+        changement = avancerTour();
+        tour++;
+        affichage.afficher(grille);
+    }
+
+    return tour;
 }
 
 const Grille& Jeu::lireGrille() const {
