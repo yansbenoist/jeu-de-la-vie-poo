@@ -10,11 +10,7 @@ cellules = std::vector<std::vector<Cellule>>(lignesVoulues, std::vector<Cellule>
 Cellule& Grille::cellule(int ligne, int colonne) { 
     return cellules[ligne][colonne] ; 
 }
-const Cellule& Grille::cellule(int ligne, int colonne) const {
-    return cellules[ligne][colonne];
-}
-
-int Grille::compterVoisinesVivantes(int ligne, int colonne) {
+int Grille::compterVoisinesVivantes(int ligne, int colonne) const {
     int compteur = 0;
     for (int l = -1; l <=1; l++){
         for (int c = -1; c <=1; c++){
@@ -32,4 +28,13 @@ int Grille::compterVoisinesVivantes(int ligne, int colonne) {
     }
 
     return compteur;
+}
+int Grille::nombreLignes() const {
+    return nbLignes;
+}
+int Grille::nombreColonnes() const {
+    return nbColonnes;
+}
+const Cellule& Grille::cellule(int ligne, int colonne) const { 
+    return cellules[ligne][colonne] ; 
 }
