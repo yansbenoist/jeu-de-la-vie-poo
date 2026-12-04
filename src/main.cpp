@@ -2,15 +2,16 @@
 #include "LecteurFichier.h"
 #include "RegleConway.h"
 #include "SortieConsole.h"
+#include "SortieGraphique.h"
 
 #include <filesystem>
 #include <iostream>
 #include <string>
-#include "SortieGraphique.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cerr << "Utilisation : " << argv[0] << " <fichier> [nombre de tours]" << std::endl;
+        std::cerr << "Utilisation : " << argv[0]
+                  << " <fichier> [nombre de tours] [console|graphique] [delai en ms]" << std::endl;
         return 1;
     }
 
@@ -25,37 +26,34 @@ int main(int argc, char* argv[]) {
         nombreToursMax = std::stoi(argv[2]);
     }
 
-    LecteurFichier lecteur;
-    Grille grille = lecteur.lireFichier(chemin);
-
-    RegleConway regle;
-    
-    if (argc >= 4 && std::string(argv[3]) == "graphique") {
-    SortieGraphique sortie(grille.nombreLignes(), grille.nombreColonnes());
-    Jeu jeu(grille, regle, sortie);
-
-    sortie.afficher(jeu.lireGrille());
-    sf::Clock chrono;
-    const sf::Time delai = sf::milliseconds(300);
-    int toursJoues = 0;
-    bool changement = true;
-
-    while (sortie.traiterEvenements()) {
-        if (changement && toursJoues < nombreToursMax &&
-            chrono.getElapsedTime() >= delai) {
-            changement = jeu.avancerTour();
-            ++toursJoues;
-            sortie.afficher(jeu.lireGrille());
-            chrono.restart();
-        }
-
-        sf::sleep(sf::milliseconds(10));
+    std::string mode = "console";
+    if (argc >= 4) {
+        mode = argv[3];
+    }
+    if (mode != "console" && mode != "graphique") {
+        std::cerr << "Mode inconnu : " << mode << " (console ou graphique)" << std::endl;
+        return 1;
     }
 
-    return 0;
-}
+    LecteurFichier lecteur;
+    Grille grille = lecteur.lireFichier(chemin);
+    RegleConway regle;
 
+    if (mode == "graphique") {
+        int delaiMs = 300;
+        if (argc >= 5) {
+            delaiMs = std::stoi(argv[4]);
+        }
 
+        SortieGraphique sortie(grille.nombreLignes(), grille.nombreColonnes(), delaiMs);
+        Jeu jeu(grille, regle, sortie);
+
+        sortie.afficher(jeu.lireGrille());
+        int toursJoues = jeu.lancerPartie(nombreToursMax);
+        std::cout << toursJoues << " generation(s) affichee(s)" << std::endl;
+        sortie.attendreFermeture();
+        return 0;
+    }
 
     SortieConsole sortie(chemin + "_out");
     Jeu jeu(grille, regle, sortie);
