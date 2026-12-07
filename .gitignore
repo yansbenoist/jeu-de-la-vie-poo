@@ -1,15 +1,7 @@
-# fichiers compilés
-*.o
-*.out
-*.exe
-/build/
-/bin/
+# programmes compilés
+/jeu
+/test_jeu
+/test_robustesse
 
 # sorties du mode console
 *_out/
-
-# programme compilé
-/jeu
-/build/
-/test_jeu
-/test_robustesse
