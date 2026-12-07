@@ -11,3 +11,5 @@
 # programme compilé
 /jeu
 /build/
+/test_jeu
+/test_robustesse

@@ -4,9 +4,23 @@
 #include "SortieConsole.h"
 #include "SortieGraphique.h"
 
-#include <filesystem>
 #include <iostream>
+#include <stdexcept>
 #include <string>
+
+bool lireEntier(const std::string& texte, int minimum, int& resultat) {
+    try {
+        std::size_t caracteresLus = 0;
+        int valeur = std::stoi(texte, &caracteresLus);
+        if (caracteresLus != texte.size() || valeur < minimum) {
+            return false;
+        }
+        resultat = valeur;
+        return true;
+    } catch (const std::exception&) {
+        return false;
+    }
+}
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -16,14 +30,11 @@ int main(int argc, char* argv[]) {
     }
 
     std::string chemin = argv[1];
-    if (!std::filesystem::exists(chemin)) {
-        std::cerr << "Fichier introuvable : " << chemin << std::endl;
-        return 1;
-    }
 
     int nombreToursMax = 100;
-    if (argc >= 3) {
-        nombreToursMax = std::stoi(argv[2]);
+    if (argc >= 3 && !lireEntier(argv[2], 1, nombreToursMax)) {
+        std::cerr << "Nombre de tours invalide : " << argv[2] << " (entier de 1 ou plus)" << std::endl;
+        return 1;
     }
 
     std::string mode = "console";
@@ -35,16 +46,24 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    int delaiMs = 300;
+    if (argc >= 5 && !lireEntier(argv[4], 0, delaiMs)) {
+        std::cerr << "Delai invalide : " << argv[4] << " (entier de 0 ou plus, en ms)" << std::endl;
+        return 1;
+    }
+
     LecteurFichier lecteur;
-    Grille grille = lecteur.lireFichier(chemin);
+    Grille grille(1, 1);
+    try {
+        grille = lecteur.lireFichier(chemin);
+    } catch (const std::runtime_error& erreur) {
+        std::cerr << erreur.what() << std::endl;
+        return 1;
+    }
+
     RegleConway regle;
 
     if (mode == "graphique") {
-        int delaiMs = 300;
-        if (argc >= 5) {
-            delaiMs = std::stoi(argv[4]);
-        }
-
         SortieGraphique sortie(grille.nombreLignes(), grille.nombreColonnes(), delaiMs);
         Jeu jeu(grille, regle, sortie);
 
