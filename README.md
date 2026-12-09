@@ -18,6 +18,8 @@ Les fichiers d'exemple sont dans le dossier exemples.
 Pour lancer les tests : make test
 Pour tout supprimer : make clean
 
+
+
 ./jeu exemples/planeur.txt 20
 
 ls exemples/planeur.txt_out
