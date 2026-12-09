@@ -30,3 +30,6 @@ cat exemples/planeur.txt_out/generation_4.txt
 ./jeu exemples/planeur.txt 30 graphique 300
 
 ./jeu exemples/grille-50x50.txt 300 graphique 100
+
+cd "/mnt/c/Users/yansb/Desktop/A.T.L.A.S/Context/Ecole/2-programmation-objet/projet/code"
+make test
