@@ -17,3 +17,14 @@ Les fichiers d'exemple sont dans le dossier exemples.
 
 Pour lancer les tests : make test
 Pour tout supprimer : make clean
+
+./jeu exemples/planeur.txt 20
+
+ls exemples/planeur.txt_out
+
+cat exemples/planeur.txt
+cat exemples/planeur.txt_out/generation_4.txt
+
+./jeu exemples/planeur.txt 30 graphique 300
+
+./jeu exemples/grille-50x50.txt 300 graphique 100
