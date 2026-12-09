@@ -6,6 +6,7 @@ class SortieGraphique : public Affichage {
 private:
     sf::RenderWindow fenetre;
     int delaiMs;
+    int tailleCase;
     void traiterEvenements();
 public:
     SortieGraphique(int lignes, int colonnes, int delaiChoisiMs);

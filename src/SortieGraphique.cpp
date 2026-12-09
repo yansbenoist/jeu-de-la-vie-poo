@@ -1,9 +1,13 @@
 #include "SortieGraphique.h"
-
-const int tailleCase = 18;
+#include <algorithm>
 
 SortieGraphique::SortieGraphique(int lignes, int colonnes, int delaiChoisiMs) {
     delaiMs = delaiChoisiMs;
+
+    // Cases de 18 pixels, plus petites si la fenetre depasse 900 pixels
+    const int plusGrandCote = std::max(lignes, colonnes);
+    tailleCase = std::max(2, std::min(18, 900 / plusGrandCote));
+
     const unsigned int largeur = colonnes * tailleCase;
     const unsigned int hauteur = lignes * tailleCase;
 #if SFML_VERSION_MAJOR >= 3
@@ -35,7 +39,7 @@ void SortieGraphique::afficher(const Grille& grille) {
         return;
     }
 
-    fenetre.clear(sf::Color(120, 120, 120));
+    fenetre.clear(sf::Color(15, 15, 15));
     sf::RectangleShape carre(sf::Vector2f(tailleCase - 1.f, tailleCase - 1.f));
 
     for (int ligne = 0; ligne < grille.nombreLignes(); ++ligne) {
@@ -45,9 +49,9 @@ void SortieGraphique::afficher(const Grille& grille) {
             carre.setPosition(sf::Vector2f(x, y));
 
             if (grille.cellule(ligne, colonne).direEtat().estVivante()) {
-                carre.setFillColor(sf::Color::Black);
-            } else {
                 carre.setFillColor(sf::Color::White);
+            } else {
+                carre.setFillColor(sf::Color::Black);
             }
 
             fenetre.draw(carre);
